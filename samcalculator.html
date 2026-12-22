@@ -1308,6 +1308,75 @@
             left: 8px;
         }
 
+        /* ----- Конвертер: "Электро" и "КПД" ----- */
+        .el-mode { display: none; flex: 0 0 auto; }
+        .converter-panel.is-electro .el-mode { display: flex; }
+        .row-lbl, .calc-result { display: none; }
+        .converter-panel.two-fields .calc-result { display: flex; flex: 1 1 0; padding: 8px 14px; gap: 2px; }
+        .converter-panel.two-fields .calc-result .date-big { font-size: 28px; }
+        .converter-panel.two-fields .row-lbl {
+            display: block; flex: 0 0 auto; min-width: 64px;
+            font-size: 13px; color: var(--display-sub);
+        }
+        .converter-panel.two-fields .unit-row { justify-content: flex-start; padding-top: 6px; padding-bottom: 6px; }
+        .converter-panel.two-fields .unit-value-box { flex: 1 1 0; justify-content: flex-end; }
+        .converter-panel.two-fields .unit-val { flex: 1 1 0; min-width: 0; text-align: right; touch-action: none; cursor: text; }
+        .converter-panel.two-fields .sign-btn { display: none; }
+        .converter-panel.two-fields .unit-row.field-on { box-shadow: inset 0 0 0 2px var(--accent-color); }
+
+        .converter-panel.is-electro {
+            --bs: max(44px, min(88px, calc((var(--vh) - 437px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 60px) / 3 - 12px)));
+        }
+        .converter-panel.two-fields {
+            --bs: max(44px, min(88px, calc((var(--vh) - 480px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 60px) / 3 - 12px)));
+        }
+        .calculator.horizontal .converter-panel.is-electro,
+        .calculator.horizontal .converter-panel.two-fields {
+            --bs: max(48px, min(100px, calc((var(--vh) - 92px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 424px) / 3)));
+        }
+        .calculator.horizontal .converter-panel.two-fields .converter-fields { flex: 2 1 0; }
+
+        /* Телефон: категории чуть ниже, чтобы новые разделы помещались без прокрутки */
+        html.android .converter-panel .cat-btn { min-height: 38px; padding: 7px 4px; }
+        html.android .converter-panel .unit-val { line-height: 44px; }
+        html.android .converter-panel .el-mode button { padding: 9px 4px; }
+        html.android .calculator:not(.horizontal) .converter-panel.is-electro,
+        html.android .converter-panel.is-electro {
+            --bs: max(44px, min(88px, calc((var(--vh) - 480px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 60px) / 3 - 12px)));
+        }
+        html.android .converter-panel.two-fields {
+            --bs: max(44px, min(88px, calc((var(--vh) - 556px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 60px) / 3 - 12px)));
+        }
+
+        html.android .converter-panel.two-fields:not(.is-electro) {
+            --bs: max(44px, min(88px, calc((var(--vh) - 506px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 60px) / 3 - 12px)));
+        }
+        html.android .converter-panel.two-fields .converter-content-group { gap: 8px; }
+        html.android .converter-panel.two-fields .converter-fields { gap: 6px; }
+        html.android .converter-panel.two-fields .unit-row { padding-top: 2px; padding-bottom: 2px; }
+        html.android .converter-panel.two-fields .calc-result { padding: 4px 14px; }
+        html.android .converter-panel.two-fields .calc-result .date-big { font-size: 25px; }
+
+        /* Телефон набок: категории в два ряда, поля и результат компактнее */
+        @media (max-height: 440px) and (orientation: landscape) {
+            html.android .calculator.horizontal .converter-panel {
+                --bs: max(44px, min(80px, calc((var(--vh) - 92px - var(--sab) - var(--sat)) / 4), calc((var(--vw, 100vw) - 424px) / 3)));
+            }
+            html.android .converter-panel .converter-categories { grid-template-columns: repeat(6, 1fr); gap: 4px; flex: 0 0 auto; }
+            html.android .converter-panel .cat-btn { min-height: 34px; padding: 4px 2px; font-size: 12px; }
+            html.android .converter-panel .converter-content-group { gap: 6px; }
+            html.android .converter-panel .el-mode button { padding: 5px 4px; font-size: 13px; }
+            html.android .converter-panel .converter-fields { gap: 4px; }
+            html.android .converter-panel .unit-row { min-height: 36px; padding-top: 2px; padding-bottom: 2px; }
+            html.android .converter-panel .unit-select,
+            html.android .converter-panel .csel-btn { min-height: 32px; height: 32px; }
+            html.android .converter-panel .unit-val { min-height: 32px; line-height: 32px; font-size: 24px; }
+            html.android .converter-panel .copy-mini { min-height: 30px; }
+            html.android .converter-panel.two-fields .calc-result { padding: 2px 12px; gap: 0; }
+            html.android .converter-panel.two-fields .calc-result .date-big { font-size: 22px; }
+            html.android .converter-panel.two-fields .calc-result .date-sub { font-size: 12px; }
+        }
+
         /* ----- Настройки: переключатель и подписи ползунков ----- */
         .slider-name {
             min-width: 128px;
@@ -1827,13 +1896,22 @@
                 <button class="cat-btn" data-cat="time" data-i18n="cat_time" onclick="setCategory('time')">Время</button>
                 <button class="cat-btn" data-cat="area" data-i18n="cat_area" onclick="setCategory('area')">Площадь</button>
                 <button class="cat-btn" data-cat="tips" data-i18n="cat_tips" onclick="setCategory('tips')">Чаевые</button>
+                <button class="cat-btn" data-cat="electro" data-i18n="cat_electro" onclick="setCategory('electro')">Электро</button>
+                <button class="cat-btn" data-cat="eff" data-i18n="cat_eff" onclick="setCategory('eff')">КПД</button>
             </div>
             <div class="seg time-mode" id="time-mode">
                 <button data-val="units" data-i18n="mode_units">Единицы</button>
                 <button data-val="dates" data-i18n="mode_dates">Между датами</button>
             </div>
+            <div class="seg el-mode" id="el-mode">
+                <button data-val="energy" data-i18n="el_energy">Энергия</button>
+                <button data-val="power" data-i18n="el_power">Мощность</button>
+                <button data-val="ui" data-i18n="el_ui">U и I</button>
+                <button data-val="db" data-i18n="el_db">дБ</button>
+            </div>
             <div class="converter-fields">
-                <div class="unit-row">
+                <div class="unit-row" id="row-1">
+                    <span class="row-lbl" id="row-lbl-1"></span>
                     <select class="unit-select" id="unit-from"></select>
                     <div class="unit-value-box">
                         <button class="icon-btn sign-btn" title="Сменить знак" data-i18n-title="tip_sign" onclick="convToggleSign()">±</button>
@@ -1862,12 +1940,19 @@
                         <option value="10">10</option>
                     </select>
                 </div>
-                <div class="unit-row">
+                <div class="unit-row" id="row-2">
+                    <span class="row-lbl" id="row-lbl-2"></span>
                     <select class="unit-select" id="unit-to"></select>
                     <div class="unit-value-box">
                         <div class="unit-val" id="conv-val-2">0</div>
                         <button class="icon-btn copy-mini" title="Копировать" data-i18n-title="tip_copy" onclick="copyConv(2)" data-icon="copy"></button>
                     </div>
+                </div>
+                <div class="date-result calc-result" id="calc-result">
+                    <button class="icon-btn copy-mini date-copy" title="Копировать" data-i18n-title="tip_copy" onclick="copyCalc()" data-icon="copy"></button>
+                    <div class="date-big" id="calc-big"></div>
+                    <div class="date-sub" id="calc-sub"></div>
+                    <div class="date-hint" id="calc-hint"></div>
                 </div>
             </div>
             <div class="date-fields" id="date-fields">
@@ -2043,6 +2128,11 @@
             history: "История", history_empty: "Пока пусто", clear_journal: "Очистить журнал", converter: "Конвертер",
             cat_length: "Расстояние", cat_temp: "Температура", cat_weight: "Вес", cat_volume: "Объем",
             cat_data: "Данные", cat_speed: "Скорость", cat_net: "Сеть", cat_time: "Время", cat_area: "Площадь", cat_tips: "Чаевые",
+            cat_electro: "Электро", cat_eff: "КПД", el_energy: "Энергия", el_power: "Мощность", el_ui: "U и I", el_db: "дБ",
+            lbl_in: "Затрачено", lbl_out: "Полезно", lbl_u: "Напряж.", lbl_i: "Ток",
+            res_eff: "КПД", res_loss: "Потери", res_power: "Мощность", res_res: "Сопротивление",
+            hint_kind: "Выберите две мощности или две энергии", hint_over: "Больше 100%: проверьте значения",
+            err_big: "Слишком большое число",
             tips_label: "Чаевые", guests: "Гостей", bill: "Счёт", tip_total: "Итого с чаевыми",
             tip_amount: "Сумма чаевых", tip_per_guest: "С каждого гостя",
             err_div0: "Нельзя делить на ноль", err_syntax: "Ошибка",
@@ -2063,6 +2153,11 @@
             history: "History", history_empty: "Empty", clear_journal: "Clear history", converter: "Converter",
             cat_length: "Length", cat_temp: "Temperature", cat_weight: "Weight", cat_volume: "Volume",
             cat_data: "Data", cat_speed: "Speed", cat_net: "Network", cat_time: "Time", cat_area: "Area", cat_tips: "Tips",
+            cat_electro: "Electric", cat_eff: "Efficiency", el_energy: "Energy", el_power: "Power", el_ui: "U & I", el_db: "dB",
+            lbl_in: "Input", lbl_out: "Output", lbl_u: "Voltage", lbl_i: "Current",
+            res_eff: "Efficiency", res_loss: "Losses", res_power: "Power", res_res: "Resistance",
+            hint_kind: "Pick two power or two energy units", hint_over: "Over 100%: check the values",
+            err_big: "Number is too large",
             tips_label: "Tip", guests: "Guests", bill: "Bill", tip_total: "Total with tip",
             tip_amount: "Tip amount", tip_per_guest: "Per guest",
             err_div0: "Can't divide by zero", err_syntax: "Error",
@@ -2985,8 +3080,11 @@
         if (fm) nb = before.slice(0, before.length - fm[0].length);
         else if (/ [+−×÷^] $/.test(before)) nb = before.slice(0, -3);
         else nb = before.slice(0, -1);
-        if ((nb + after).trim() === "") { clearAll(); return; }
-        editSet(nb + after, nb.length);
+        // умножение перед скобкой или функцией без числа слева убираем вместе с числом
+        let rest = after;
+        if (/^ × /.test(rest) && (nb === "" || /[+−×÷^(] ?$/.test(nb))) rest = rest.slice(3);
+        if ((nb + rest).trim() === "") { clearAll(); return; }
+        editSet(nb + rest, nb.length);
     }
 
     // Касание и перетаскивание по экрану: ставит курсор
@@ -3190,7 +3288,7 @@
         if (full === "") return;
         try {
             const value = evaluate(full);
-            if (!isFinite(value)) throw new Error("SYNTAX");
+            if (!isFinite(value)) throw new Error(isNaN(value) ? "DOMAIN" : "BIG");
             const rounded = parseFloat(value.toPrecision(15));
             const resStr = String(rounded);
             calcHistory.unshift({ expr: full, res: resStr, note: "" });
@@ -3205,7 +3303,7 @@
             updateDisplay();
         } catch (e) {
             const msg = e && e.message;
-            showError(msg === "DIV0" ? "div0" : (msg === "DOMAIN" ? "domain" : "syntax"));
+            showError(msg === "DIV0" ? "div0" : (msg === "DOMAIN" ? "domain" : (msg === "BIG" ? "big" : "syntax")));
         }
     }
 
@@ -3506,8 +3604,117 @@
             { k: "wk", l: "нед", e: "wk", f: 604800 } ] },
         area: { def: [0, 2], units: [
             { k: "m2", l: "м²", e: "m²", f: 1 }, { k: "km2", l: "км²", e: "km²", f: 1000000 },
-            { k: "ha", l: "га", e: "ha", f: 10000 }, { k: "acre", l: "акр", e: "acre", f: 4046.8564224 } ] }
+            { k: "ha", l: "га", e: "ha", f: 10000 }, { k: "acre", l: "акр", e: "acre", f: 4046.8564224 } ] },
+        energy: { def: [4, 2], units: [
+            { k: "j", l: "Дж", e: "J", f: 1 }, { k: "kj", l: "кДж", e: "kJ", f: 1e3 },
+            { k: "mj", l: "МДж", e: "MJ", f: 1e6 }, { k: "wh", l: "Вт·ч", e: "Wh", f: 3600 },
+            { k: "kwh", l: "кВт·ч", e: "kWh", f: 3.6e6 }, { k: "cal", l: "кал", e: "cal", f: 4.184 },
+            { k: "kcal", l: "ккал", e: "kcal", f: 4184 } ] },
+        // л.с. - метрическая лошадиная сила (по-английски PS)
+        power: { def: [1, 2], units: [
+            { k: "mw", l: "мВт", e: "mW", f: 0.001 }, { k: "w", l: "Вт", e: "W", f: 1 },
+            { k: "kw", l: "кВт", e: "kW", f: 1e3 }, { k: "megaw", l: "МВт", e: "MW", f: 1e6 },
+            { k: "ps", l: "л.с.", e: "PS", f: 735.49875 } ] },
+        // Децибелы: сколько раз по мощности или по напряжению (току)
+        db: { def: [0, 1], units: [
+            { k: "db", l: "дБ", e: "dB" }, { k: "prat", l: "мощн. ×", e: "power ×" },
+            { k: "vrat", l: "напр. ×", e: "volt. ×" } ] },
+        volt: { def: [1, 1], units: [
+            { k: "mv", l: "мВ", e: "mV", f: 0.001 }, { k: "v", l: "В", e: "V", f: 1 }, { k: "kv", l: "кВ", e: "kV", f: 1e3 } ] },
+        amp: { def: [1, 1], units: [
+            { k: "ma", l: "мА", e: "mA", f: 0.001 }, { k: "a", l: "А", e: "A", f: 1 }, { k: "ka", l: "кА", e: "kA", f: 1e3 } ] },
+        eff: { def: [0, 0], units: [
+            { k: "w", l: "Вт", e: "W", f: 1, g: "p" }, { k: "kw", l: "кВт", e: "kW", f: 1e3, g: "p" },
+            { k: "ps", l: "л.с.", e: "PS", f: 735.49875, g: "p" }, { k: "j", l: "Дж", e: "J", f: 1, g: "e" },
+            { k: "kj", l: "кДж", e: "kJ", f: 1e3, g: "e" }, { k: "wh", l: "Вт·ч", e: "Wh", f: 3600, g: "e" },
+            { k: "kwh", l: "кВт·ч", e: "kWh", f: 3.6e6, g: "e" } ] }
     };
+
+    // ====== Конвертер: "Электро" и режимы с двумя полями ======
+    let elTab = "energy";
+    let activeField = 1;                                  // в какое поле печатают кнопки
+    let otherField = { val: "0", pos: null, caret: false }; // состояние второго поля
+
+    function twoFields() {
+        return currentCategory === "eff" || (currentCategory === "electro" && elTab === "ui");
+    }
+
+    // Какие списки единиц показывать сверху и снизу
+    function listFor(side) {
+        if (currentCategory === "electro") {
+            if (elTab === "ui") return unitsData[side === 1 ? "volt" : "amp"];
+            return unitsData[elTab];
+        }
+        return unitsData[currentCategory];
+    }
+
+    function resetFields() {
+        convInputVal = "0"; convPos = null; convCaret = false;
+        activeField = 1;
+        otherField = { val: "0", pos: null, caret: false };
+    }
+
+    function fillUnits() {
+        [[unitFrom, 1], [unitTo, 2]].forEach(function (p) {
+            const sel = p[0], data = listFor(p[1]);
+            sel.innerHTML = "";
+            data.units.forEach(function (u) { sel.add(new Option(unitLabel(u), u.k)); });
+            sel.selectedIndex = data.def[p[1] - 1];
+        });
+    }
+
+    function setElTab(tab) {
+        elTab = tab;
+        resetFields();
+        fillUnits();
+        applyTimeMode();
+        convertUnits();
+    }
+
+    function setField(n) {
+        if (n === activeField) return;
+        const keep = { val: convInputVal, pos: convPos, caret: false };
+        convInputVal = otherField.val; convPos = otherField.pos; convCaret = otherField.caret;
+        otherField = keep;
+        activeField = n;
+        convertUnits();
+    }
+
+    function copyCalc() {
+        const big = document.getElementById("calc-big").textContent;
+        const sub = document.getElementById("calc-sub").textContent;
+        copyText(sub ? big + ", " + sub : big);
+    }
+
+    // Округление результатов расчёта, чтобы не было хвостов вида 79.99999999
+    function short(n) {
+        return isFinite(n) ? fmt(String(parseFloat(n.toPrecision(8)))) : "—";
+    }
+
+    function updateCalc() {
+        const v1 = parseFloat(activeField === 1 ? convInputVal : otherField.val) || 0;
+        const v2 = parseFloat(activeField === 2 ? convInputVal : otherField.val) || 0;
+        const u1 = listFor(1).units[unitFrom.selectedIndex];
+        const u2 = listFor(2).units[unitTo.selectedIndex];
+        let big = "", sub = "", hint = "";
+        if (currentCategory === "eff") {
+            big = tr("res_eff") + " —";
+            if (u1.g !== u2.g) hint = tr("hint_kind");
+            else if (v1 > 0) {
+                const inp = v1 * u1.f, out = v2 * u2.f;
+                big = tr("res_eff") + " " + fmt(String(parseFloat((out / inp * 100).toFixed(2)))) + "%";
+                if (out > inp) hint = tr("hint_over");
+                else sub = tr("res_loss") + ": " + short((inp - out) / u1.f) + " " + unitLabel(u1);
+            }
+        } else {
+            const u = v1 * u1.f, i = v2 * u2.f;
+            big = tr("res_power") + ": " + short(u * i) + " " + (settings.lang === "en" ? "W" : "Вт");
+            sub = tr("res_res") + ": " + (i !== 0 ? short(u / i) + " " + (settings.lang === "en" ? "Ω" : "Ом") : "—");
+        }
+        document.getElementById("calc-big").textContent = big;
+        document.getElementById("calc-sub").textContent = sub;
+        document.getElementById("calc-hint").textContent = hint;
+    }
 
     const unitFrom = document.getElementById("unit-from");
     const unitTo = document.getElementById("unit-to");
@@ -3526,9 +3733,10 @@
             const keys = ["tip_total", "tip_amount", "tip_per_guest"];
             keys.forEach(function (k, i) { if (unitTo.options[i]) unitTo.options[i].text = tr(k); });
         } else {
-            const list = unitsData[currentCategory].units;
-            list.forEach(function (u, i) {
+            listFor(1).units.forEach(function (u, i) {
                 if (unitFrom.options[i]) unitFrom.options[i].text = unitLabel(u);
+            });
+            listFor(2).units.forEach(function (u, i) {
                 if (unitTo.options[i]) unitTo.options[i].text = unitLabel(u);
             });
         }
@@ -3647,6 +3855,11 @@
         converterPanel.classList.toggle("is-time", isTime);
         converterPanel.classList.toggle("is-tips", currentCategory === "tips");
         converterPanel.classList.toggle("dates-mode", isTime && timeMode === "dates");
+        converterPanel.classList.toggle("is-electro", currentCategory === "electro");
+        converterPanel.classList.toggle("two-fields", twoFields());
+        document.querySelectorAll("#el-mode button").forEach(function (b) {
+            b.classList.toggle("active", b.dataset.val === elTab);
+        });
         document.querySelectorAll("#time-mode button").forEach(function (b) {
             b.classList.toggle("active", b.dataset.val === timeMode);
         });
@@ -3662,6 +3875,9 @@
         document.querySelectorAll("#time-mode button").forEach(function (b) {
             b.onclick = function () { setTimeMode(b.dataset.val); };
         });
+        document.querySelectorAll("#el-mode button").forEach(function (b) {
+            b.onclick = function () { setElTab(b.dataset.val); };
+        });
         ["date-from", "date-to"].forEach(function (id) {
             const el = document.getElementById(id);
             el.value = todayStr();
@@ -3674,8 +3890,7 @@
     function setCategory(cat) {
         currentCategory = cat;
         timeMode = "units";
-        convInputVal = "0";
-        convPos = null; convCaret = false;
+        resetFields();
         document.querySelectorAll(".cat-btn").forEach(function (b) {
             b.classList.toggle("active", b.dataset.cat === cat);
         });
@@ -3691,13 +3906,7 @@
             unitTo.add(new Option(tr("tip_per_guest"), "per_person"));
         } else {
             tipsExtra.classList.remove("show");
-            const data = unitsData[cat];
-            data.units.forEach(function (u) {
-                unitFrom.add(new Option(unitLabel(u), u.k));
-                unitTo.add(new Option(unitLabel(u), u.k));
-            });
-            unitFrom.selectedIndex = data.def[0];
-            unitTo.selectedIndex = data.def[1];
+            fillUnits();
         }
         applyTimeMode();
         convertUnits();
@@ -3733,7 +3942,7 @@
             convInputVal = v.slice(0, p) + "." + v.slice(p);
             convNormalize(p + 1);
         } else {
-            const atEnd0 = (v === "0" || v === "-0") && p === v.length;
+            const atEnd0 = v === "0" || v === "-0"; // одинокий ноль всегда заменяется
             if (atEnd0) {
                 convInputVal = v.slice(0, v.length - 1) + ch;
                 convNormalize(convInputVal.length);
@@ -3759,7 +3968,7 @@
     }
 
     function convToggleSign() {
-        if (datesActive()) return;
+        if (datesActive() || twoFields()) return;
         const p = convGetPos();
         if (convInputVal.startsWith("-")) { convInputVal = convInputVal.slice(1); convPos = p - 1; }
         else { convInputVal = "-" + convInputVal; convPos = p + 1; }
@@ -3774,7 +3983,13 @@
     }
 
     function renderConvInput() {
-        const el = document.getElementById("conv-val-1");
+        const two = twoFields();
+        document.getElementById("row-1").classList.toggle("field-on", two && activeField === 1);
+        document.getElementById("row-2").classList.toggle("field-on", two && activeField === 2);
+        document.getElementById("row-lbl-1").textContent = two ? tr(currentCategory === "eff" ? "lbl_in" : "lbl_u") : "";
+        document.getElementById("row-lbl-2").textContent = two ? tr(currentCategory === "eff" ? "lbl_out" : "lbl_i") : "";
+        if (two) document.getElementById("conv-val-" + (3 - activeField)).textContent = fmt(otherField.val);
+        const el = document.getElementById("conv-val-" + activeField);
         if (!convCaret) { el.textContent = fmt(convInputVal); return; }
         const t = convInputVal, p = convGetPos();
         let html = "";
@@ -3792,33 +4007,41 @@
     }
 
     function setupConvPointer() {
-        const el = document.getElementById("conv-val-1");
-        let dragging = false;
-        const posFromX = function (x) {
-            const spans = el.querySelectorAll(".ch");
-            if (!spans.length) return convInputVal.length;
-            for (let i = 0; i < spans.length; i++) {
-                const r = spans[i].getBoundingClientRect();
-                if (x < r.left + r.width / 2) return i;
-            }
-            return spans.length;
-        };
-        el.addEventListener("pointerdown", function (ev) {
-            if (ev.button > 0 || datesActive()) return;
-            if (!convCaret) { convCaret = true; convPos = null; convertUnits(); }
-            convMoveCaret(posFromX(ev.clientX));
-            dragging = true;
-            try { el.setPointerCapture(ev.pointerId); } catch (e) {}
-            ev.preventDefault();
+        [1, 2].forEach(function (n) {
+            const el = document.getElementById("conv-val-" + n);
+            const row = document.getElementById("row-" + n);
+            let dragging = false;
+            const posFromX = function (x) {
+                const spans = el.querySelectorAll(".ch");
+                if (!spans.length) return convInputVal.length;
+                for (let i = 0; i < spans.length; i++) {
+                    const r = spans[i].getBoundingClientRect();
+                    if (x < r.left + r.width / 2) return i;
+                }
+                return spans.length;
+            };
+            // в режиме с двумя полями нажатие в любом месте строки выбирает поле
+            row.addEventListener("pointerdown", function (ev) {
+                if (twoFields() && !ev.target.closest("button, .csel")) setField(n);
+            });
+            el.addEventListener("pointerdown", function (ev) {
+                if (ev.button > 0 || datesActive() || (n === 2 && !twoFields())) return;
+                setField(n);
+                if (!convCaret) { convCaret = true; convPos = null; convertUnits(); }
+                convMoveCaret(posFromX(ev.clientX));
+                dragging = true;
+                try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+                ev.preventDefault();
+            });
+            el.addEventListener("pointermove", function (ev) {
+                if (!dragging) return;
+                const p = Math.max(convMinPos(), posFromX(ev.clientX));
+                if (p !== convGetPos()) convMoveCaret(p);
+            });
+            const stop = function () { dragging = false; };
+            el.addEventListener("pointerup", stop);
+            el.addEventListener("pointercancel", stop);
         });
-        el.addEventListener("pointermove", function (ev) {
-            if (!dragging) return;
-            const p = Math.max(convMinPos(), posFromX(ev.clientX));
-            if (p !== convGetPos()) convMoveCaret(p);
-        });
-        const stop = function () { dragging = false; };
-        el.addEventListener("pointerup", stop);
-        el.addEventListener("pointercancel", stop);
     }
 
     function formatConv(r, money) {
@@ -3830,6 +4053,7 @@
     function convertUnits() {
         const val = parseFloat(convInputVal) || 0;
         renderConvInput();
+        if (twoFields()) { updateCalc(); return; }
 
         const fromU = unitFrom.value;
         const toU = unitTo.value;
@@ -3852,14 +4076,25 @@
             if (toU === "tip") result = tip;
             else if (toU === "per_person") result = total / persons;
             else result = total;
+        } else if (currentCategory === "electro" && elTab === "db") {
+            // всё считаем через дБ
+            let db = val;
+            if (fromU === "prat") db = 10 * Math.log10(val);
+            if (fromU === "vrat") db = 20 * Math.log10(val);
+            if (toU === "db") result = db;
+            else result = Math.pow(10, db / (toU === "prat" ? 10 : 20));
+            if (fromU === toU) result = val;
+            document.getElementById("conv-val-2").textContent =
+                isFinite(result) ? fmt(String(parseFloat(result.toPrecision(10)))) : "—";
+            return;
         } else {
-            const list = unitsData[currentCategory].units;
+            const list = listFor(1).units;
             const fu = list.find(function (u) { return u.k === fromU; });
             const tu = list.find(function (u) { return u.k === toU; });
             if (fu && tu) result = val * fu.f / tu.f;
         }
 
-        document.getElementById("conv-val-2").textContent = fmt(formatConv(result, money));
+        document.getElementById("conv-val-2").textContent = fmt(currentCategory === "electro" && isFinite(result) ? String(parseFloat(result.toPrecision(8))) : formatConv(result, money));
     }
 
     unitFrom.addEventListener("change", convertUnits);
@@ -4443,7 +4678,7 @@
         // Ctrl+C копирует результат, Ctrl+Shift+C весь расчёт
         if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "c" || e.key === "C")) {
             if (converterPanel.classList.contains("open")) {
-                if (datesActive()) copyDates(); else copyConv(2);
+                if (datesActive()) copyDates(); else if (twoFields()) copyCalc(); else copyConv(2);
             } else if (e.shiftKey) {
                 copyFull();
             } else {
@@ -4469,6 +4704,7 @@
             else if (k === "." || k === ",") convInput(".");
             else if (k === "-") convToggleSign();
             else if (k === "Backspace") convDel();
+            else if (twoFields() && (k === "Tab" || k === "ArrowUp" || k === "ArrowDown")) setField(3 - activeField);
             else if (k === "ArrowLeft") convMoveCaret(convGetPos() - 1);
             else if (k === "ArrowRight") convMoveCaret(convGetPos() + 1);
             else if (k === "Home") convMoveCaret(0);
